@@ -13,4 +13,6 @@ public interface IVehiculeService {
     Vehicule affecterVehicule(Long idVehicule, Long idAgence);
     Vehicule affecterEquipement(Long idVehicule, Long idEquipement);
     Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
+
+    List<Vehicule> findByMarque(String marque);
 }
