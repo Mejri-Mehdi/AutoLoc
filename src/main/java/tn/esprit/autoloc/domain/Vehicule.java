@@ -51,6 +51,7 @@ public class Vehicule implements Serializable {
     private StatutVehicule statut;
 
     @ManyToOne
+    @JsonIgnore
     private Agence agence;
 
     @ManyToMany

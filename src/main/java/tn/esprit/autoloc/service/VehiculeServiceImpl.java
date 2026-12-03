@@ -109,6 +109,11 @@ public class VehiculeServiceImpl implements IVehiculeService {
         return vehiculeRepository.findByMarque(marque);
     }
 
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
     private void validerVehicule(Vehicule vehicule) {
         if (vehicule.getTarifJournalier() != null && vehicule.getTarifJournalier().compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Le tarif journalier d'un véhicule ne peut pas être négatif");

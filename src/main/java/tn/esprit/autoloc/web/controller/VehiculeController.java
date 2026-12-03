@@ -77,7 +77,28 @@ public class VehiculeController {
             summary = "Récupérer la liste des véhicules par marque",
             description = "Retourne tous les véhicules correspondant à la marque demandée"
     )
+
+
+
+
     public List<Vehicule> findByMarque(@PathVariable String marque) {
         return vehiculeService.findByMarque(marque);
     }
+
+
+
+
+
+@GetMapping("/getvehiculeparagence/{idAgence}")
+@Operation(
+        summary = "Récupérer la liste des véhicules par agence",
+        description = "Retourne tous les véhicules correspondant à l'agence demandée"
+)
+
+
+
+
+public List<Vehicule> findbyAgence(@PathVariable Long idAgence) {
+    return vehiculeService.getVehiculesByAgence(idAgence);
+}
 }

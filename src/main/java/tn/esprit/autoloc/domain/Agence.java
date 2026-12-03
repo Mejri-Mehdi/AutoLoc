@@ -40,7 +40,6 @@ public class Agence implements Serializable {
 
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
     @ToString.Exclude
-    @JsonIgnore
     private List<Vehicule> vehicules;
 
     @OneToMany(mappedBy = "agence", fetch = FetchType.LAZY)
