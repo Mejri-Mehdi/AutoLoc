@@ -1,8 +1,8 @@
 package tn.esprit.autoloc.service;
 
+import java.math.BigDecimal;
 import java.util.List;
-
-import org.springframework.data.repository.query.Param;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 
 public interface IVehiculeService {
@@ -17,6 +17,8 @@ public interface IVehiculeService {
     Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement);
 
     List<Vehicule> findByMarque(String marque);
-
     List<Vehicule> getVehiculesByAgence(Long idAgence);
+    List<Vehicule> findVehiculesParStatutEtTarifMax(StatutVehicule statut, BigDecimal tarifMax);
+    List<Vehicule> findVehiculesByEquipement(String libelle);
+    Vehicule updateStatutVehicule(Long idVehicule, StatutVehicule statut);
 }

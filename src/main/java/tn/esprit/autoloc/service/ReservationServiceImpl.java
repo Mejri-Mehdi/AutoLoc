@@ -4,6 +4,7 @@ import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.domain.StatutReservation;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IReservationRepository;
 
@@ -52,6 +53,16 @@ public class ReservationServiceImpl implements IReservationService {
             throw new ResourceNotFoundException("Reservation", id);
         }
         reservationRepository.deleteById(id);
+    }
+
+    @Override
+    public List<Reservation> findReservationsByClient(Long idClient) {
+        return reservationRepository.findReservationsByClient(idClient);
+    }
+
+    @Override
+    public Long countReservationsByStatut(StatutReservation statut) {
+        return reservationRepository.countReservationsByStatut(statut);
     }
 
     private void validerReservation(Reservation reservation) {

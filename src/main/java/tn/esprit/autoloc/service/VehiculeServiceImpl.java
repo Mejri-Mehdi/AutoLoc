@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Equipement;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.repository.IAgenceRepository;
@@ -112,6 +113,24 @@ public class VehiculeServiceImpl implements IVehiculeService {
     @Override
     public List<Vehicule> getVehiculesByAgence(Long idAgence) {
         return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
+    @Override
+    public List<Vehicule> findVehiculesParStatutEtTarifMax(StatutVehicule statut, BigDecimal tarifMax) {
+        return vehiculeRepository.findVehiculesParStatutEtTarifMax(statut, tarifMax);
+    }
+
+    @Override
+    public List<Vehicule> findVehiculesByEquipement(String libelle) {
+        return vehiculeRepository.findVehiculesByEquipement(libelle);
+    }
+
+    @Transactional
+    @Override
+    public Vehicule updateStatutVehicule(Long idVehicule, StatutVehicule statut) {
+        findById(idVehicule);
+        vehiculeRepository.updateStatutVehicule(idVehicule, statut);
+        return findById(idVehicule);
     }
 
     private void validerVehicule(Vehicule vehicule) {

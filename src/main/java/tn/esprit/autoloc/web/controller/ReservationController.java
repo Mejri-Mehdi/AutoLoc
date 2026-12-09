@@ -1,5 +1,7 @@
 package tn.esprit.autoloc.web.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -13,11 +15,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.domain.Reservation;
+import tn.esprit.autoloc.domain.StatutReservation;
 import tn.esprit.autoloc.service.IReservationService;
 
 @RestController
 @RequestMapping("/reservations")
 @RequiredArgsConstructor
+@Tag(name = "Reservation Controller", description = "Gestion des réservations")
 public class ReservationController {
 
     private final IReservationService reservationService;
@@ -47,5 +51,23 @@ public class ReservationController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Long id) {
         reservationService.deleteById(id);
+    }
+
+    @GetMapping("/client/{idClient}")
+    @Operation(
+            summary = "Récupérer les réservations d'un client (JPQL)",
+            description = "Retourne la liste des réservations d'un client triées par date décroissante"
+    )
+    public List<Reservation> findByClient(@PathVariable Long idClient) {
+        return reservationService.findReservationsByClient(idClient);
+    }
+
+    @GetMapping("/count-by-statut/{statut}")
+    @Operation(
+            summary = "Compter les réservations par statut (JPQL COUNT)",
+            description = "Retourne le nombre de réservations pour un statut donné"
+    )
+    public Long countByStatut(@PathVariable StatutReservation statut) {
+        return reservationService.countReservationsByStatut(statut);
     }
 }

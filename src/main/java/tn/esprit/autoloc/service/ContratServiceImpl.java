@@ -55,4 +55,14 @@ public class ContratServiceImpl implements IContratService {
         }
         contratRepository.deleteById(id);
     }
+
+    @Override
+    public BigDecimal getChiffreAffairesTotal() {
+        return contratRepository.getChiffreAffairesTotal();
+    }
+
+    @Override
+    public List<Contrat> findContratsByValideAndMontantMin(boolean valide, BigDecimal montantMin) {
+        return contratRepository.findContratsByValideAndMontantMin(valide, montantMin);
+    }
 }
